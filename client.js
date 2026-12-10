@@ -1,6 +1,6 @@
 const net = require('net');
 
-const client = net.createConnection({ port: 5555 }, () => {
+const client = net.createConnection({ port: 5556 }, () => {
   console.log('Connected to server');
 });
 

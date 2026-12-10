@@ -13,18 +13,29 @@ User Disconnect Handling: When a user disconnects from the server, a notificatio
 2. Node.js installed on your system
 3. Internet connection for WebSocket communication
 # Installation
-# Clone the repository to your local machine:
-git clone (https://github.com/Edx-X11/Concept-Node.JS-Chatroom)
-# Navigate to the project directory:
-cd chatroom
-# Install dependencies:
+Clone the repository and install the dependencies:
+
+```bash
+git clone https://github.com/Edx-X11/Concept-Node.JS-Chatroom
+cd Concept-Node.JS-Chatroom
 npm install
+```
+
 # Usage
-Start the WebSocket server:
+## Browser chat (WebSocket)
+
+```bash
 npm start
-Open the chatroom client in your web browser:
-http://localhost:3000
-Enter your desired username and start chatting!
+```
+
+Open http://localhost:3000 in a couple of browser tabs. The first message you send is your username; after that, everything you type goes to everyone else in the chat.
+
+## Terminal chat (TCP)
+
+```bash
+npm run start:tcp      # the server, port 5556
+npm run client:tcp     # in another terminal, once per person
+```
 
 # Contributing
 Contributions are welcome! If you'd like to contribute to this project, please follow these steps:

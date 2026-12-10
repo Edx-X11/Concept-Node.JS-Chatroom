@@ -1,14 +1,17 @@
 {
-  "name": "nodejs",
+  "name": "concept-node-js-chatroom",
   "version": "1.0.0",
-  "description": "",
+  "description": "Simple Node.js chatroom: WebSocket (browser) and TCP (terminal) versions",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "start:tcp": "node server.js",
+    "client:tcp": "node client.js",
+    "test": "node --check app.js && node --check server.js && node --check client.js && node --check index.js"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@types/node": "^18.0.6",
     "ws": "^8.16.0"
