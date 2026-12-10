@@ -20,18 +20,29 @@
             messages.appendChild(messageElement);
         }
 
+        // connect to the chat server on the same machine as this page
+        const socket = new WebSocket(`ws://${location.hostname || 'localhost'}:5555`);
+
+        socket.addEventListener('message', function (event) {
+            displayMessage(event.data);
+        });
+
+        socket.addEventListener('close', function () {
+            displayMessage('Disconnected from the chat server.');
+        });
+
         function sendMessage() {
             const inputMessage = document.getElementById('inputMessage');
-            const message = inputMessage.value;
+            const message = inputMessage.value.trim();
+            if (!message || socket.readyState !== WebSocket.OPEN) return;
+            socket.send(message);               // the first message you send is your username
             displayMessage(`You: ${message}`);
             inputMessage.value = '';
         }
 
-        const socket = new WebSocket('ws://localhost:5555');
-
-        socket.addEventListener('message', function (event) {
-            const message = event.data;
-            displayMessage(message);
+        // press Enter to send
+        document.getElementById('inputMessage').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') sendMessage();
         });
     </script>
 </body>
